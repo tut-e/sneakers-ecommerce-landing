@@ -1,0 +1,92 @@
+@use "../base/vars" as *;
+@use "../base/mixins" as *;
+
+.footer {
+  padding: 72px 0 80px;
+  background-color: #9e1c2b;
+  color: #ffffff;
+
+  @include mobile {
+    padding: 52px 0 60px;
+  }
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    gap: 64px;
+
+    @include tablet {
+      gap: 40px;
+    }
+
+    @include mobile {
+      flex-direction: column;
+      gap: 40px;
+    }
+  }
+
+  &__brand {
+    max-width: 310px;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #ffffff;
+
+    img {
+      width: 24px;
+      height: 24px;
+      filter: brightness(0) invert(1); // делает красный логотип белым как в футере
+    }
+  }
+
+  &__desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &__nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(130px, 1fr));
+    gap: 48px;
+
+    @include tablet {
+      gap: 28px;
+    }
+
+    @include mobile {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 24px;
+    }
+  }
+
+  &__heading {
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__link {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+  }
+}

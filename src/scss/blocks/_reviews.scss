@@ -1,0 +1,162 @@
+@use "../base/vars" as *;
+@use "../base/mixins" as *;
+
+.reviews {
+  padding: 96px 0 110px;
+  background-color: $bg-primary;
+
+  @include tablet {
+    padding: 72px 0 88px;
+  }
+
+  @include mobile {
+    padding: 64px 0 72px;
+  }
+
+  &__header {
+    margin-bottom: 52px;
+
+    @include mobile {
+      margin-bottom: 36px;
+    }
+  }
+
+  &__eyebrow {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &__title {
+    margin-bottom: 14px;
+    font-family: $font-heading;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: $text-primary;
+
+    @include tablet {
+      font-size: 32px;
+    }
+
+    @include mobile {
+      font-size: 28px;
+    }
+  }
+
+  &__subtitle {
+    max-width: 720px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+
+    @include mobile {
+      font-size: 14px;
+    }
+  }
+
+  /* Сетка из 3 карточек с выравниванием по центру, чтобы центральная акцентная карточка выступала вверх и вниз */
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 24px;
+
+    @include tablet {
+      gap: 16px;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 330px;
+  padding: 36px 28px;
+  text-align: center;
+  background-color: #dcdcdc;
+  color: #111111;
+  border-radius: 0;
+
+  @include tablet {
+    min-height: 310px;
+    padding: 28px 20px;
+  }
+
+  @include mobile {
+    min-height: auto;
+    padding: 28px 20px;
+  }
+
+  /* Акцентная центральная карточка */
+  &--featured {
+    min-height: 380px;
+    background-color: #9e1c2b;
+    color: #ffffff;
+
+    @include tablet {
+      min-height: 350px;
+    }
+
+    @include mobile {
+      min-height: auto;
+    }
+  }
+
+  &__avatar {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 16px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px #1c1c1c; // внутренняя обводка поверх фото
+      pointer-events: none;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__name {
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: inherit;
+  }
+
+  &__role {
+    display: block;
+    margin-bottom: 18px;
+    font-size: 13px;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
+  &__text {
+    max-width: 280px;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0.92;
+  }
+}
