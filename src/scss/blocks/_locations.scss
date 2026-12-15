@@ -1,0 +1,112 @@
+@use "../base/vars" as *;
+@use "../base/mixins" as *;
+
+.locations {
+  padding: 96px 0;
+  background-color: $bg-primary;
+
+  @include tablet {
+    padding: 72px 0;
+  }
+
+  @include mobile {
+    padding: 122px 0 64px;
+  }
+
+  &__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 64px;
+
+    @include tablet {
+      gap: 40px;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+
+  &__media {
+    width: 100%;
+
+    @include mobile {
+      order: 2; // на мобилке сначала показываем текст и кнопку, а карту — сразу под ними
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+  }
+
+  &__content {
+    max-width: 520px;
+
+    @include mobile {
+      order: 1;
+      max-width: 100%;
+    }
+  }
+
+  &__eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  &__title {
+    margin-bottom: 24px;
+    font-family: $font-heading;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: $text-primary;
+
+    @include tablet {
+      font-size: 32px;
+    }
+
+    @include mobile {
+      margin-bottom: 18px;
+      font-size: 28px;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 32px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.8);
+
+    @include mobile {
+      margin-bottom: 26px;
+      font-size: 14px;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    font-size: 14px;
+    font-weight: 600;
+    color: $text-primary;
+    background-color: $accent-red;
+    border-radius: 0;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: $accent-red-hover;
+    }
+  }
+}
