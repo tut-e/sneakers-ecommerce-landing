@@ -4,10 +4,59 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sneakers-ecommerce-landing</title>
+    <title>Shoes Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <main>
+      <header class="header">
+        <div class="header__container container">
+          <a href="#" class="header__logo">
+            <img src="./icons/logo.svg" alt="" width="24" height="24" />
+            <span>Shoes Store</span>
+          </a>
+
+          <nav class="header__nav" id="header-nav" aria-label="Main navigation">
+            <ul class="header__menu">
+              <li class="header__item">
+                <a href="#locations" class="header__link">Locations</a>
+              </li>
+              <li class="header__item">
+                <a href="#featured" class="header__link">Featured</a>
+              </li>
+              <li class="header__item">
+                <a href="#collection" class="header__link">Collection</a>
+              </li>
+              <li class="header__item">
+                <a href="#reviews" class="header__link">Reviews</a>
+              </li>
+            </ul>
+          </nav>
+
+          <div class="header__actions">
+            <a href="#order" class="header__btn">Order Now</a>
+
+            <button
+              class="header__burger"
+              type="button"
+              aria-label="Open menu"
+              aria-expanded="false"
+              aria-controls="header-nav"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+    </main>
+
+    <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>
