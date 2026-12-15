@@ -19,3 +19,17 @@ if (burger && nav) {
     });
   });
 }
+
+const featuredCards = document.querySelectorAll(".featured__card");
+
+if (featuredCards.length) {
+  featuredCards.forEach((card) => {
+    const activateCard = () => {
+      featuredCards.forEach((c) => c.classList.remove("is-active"));
+      card.classList.add("is-active");
+    };
+
+    card.addEventListener("mouseenter", activateCard);
+    card.addEventListener("click", activateCard);
+  });
+}
