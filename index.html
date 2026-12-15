@@ -11,50 +11,83 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=Inter:wght@400;500;600;700&display=swap"
+    />
   </head>
   <body>
+    <header class="header">
+      <div class="header__container container">
+        <a href="#" class="header__logo">
+          <img src="./icons/logo.svg" alt="" width="24" height="24" />
+          <span>Shoes Store</span>
+        </a>
+
+        <nav class="header__nav" id="header-nav" aria-label="Main navigation">
+          <ul class="header__menu">
+            <li class="header__item">
+              <a href="#locations" class="header__link">Locations</a>
+            </li>
+            <li class="header__item">
+              <a href="#featured" class="header__link">Featured</a>
+            </li>
+            <li class="header__item">
+              <a href="#collection" class="header__link">Collection</a>
+            </li>
+            <li class="header__item">
+              <a href="#reviews" class="header__link">Reviews</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header__actions">
+          <a href="#order" class="header__btn">Order Now</a>
+
+          <button
+            class="header__burger"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="header-nav"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
     <main>
-      <header class="header">
-        <div class="header__container container">
-          <a href="#" class="header__logo">
-            <img src="./icons/logo.svg" alt="" width="24" height="24" />
-            <span>Shoes Store</span>
-          </a>
+      <section class="hero">
+        <div class="hero__bg" aria-hidden="true">
+          <img
+            src="./images/hero-sneakers.png"
+            alt=""
+            width="1440"
+            height="680"
+          />
+        </div>
 
-          <nav class="header__nav" id="header-nav" aria-label="Main navigation">
-            <ul class="header__menu">
-              <li class="header__item">
-                <a href="#locations" class="header__link">Locations</a>
-              </li>
-              <li class="header__item">
-                <a href="#featured" class="header__link">Featured</a>
-              </li>
-              <li class="header__item">
-                <a href="#collection" class="header__link">Collection</a>
-              </li>
-              <li class="header__item">
-                <a href="#reviews" class="header__link">Reviews</a>
-              </li>
-            </ul>
-          </nav>
+        <div class="hero__container container">
+          <div class="hero__content">
+            <span class="hero__eyebrow">Running Shoes</span>
 
-          <div class="header__actions">
-            <a href="#order" class="header__btn">Order Now</a>
+            <h1 class="hero__title">
+              Step Into Comfort,<br />
+              Move With Confidence
+            </h1>
 
-            <button
-              class="header__burger"
-              type="button"
-              aria-label="Open menu"
-              aria-expanded="false"
-              aria-controls="header-nav"
-            >
-              <span></span>
-              <span></span>
-              <span></span>
-            </button>
+            <p class="hero__subtitle">
+              Discover premium sneakers designed for everyday comfort,
+              performance, and timeless style. Find the perfect pair for every
+              journey.
+            </p>
+
+            <a href="#collection" class="hero__btn">Shop Now</a>
           </div>
         </div>
-      </header>
+      </section>
     </main>
 
     <script type="module" src="/src/js/main.js"></script>
